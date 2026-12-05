@@ -29,9 +29,11 @@ class LLMCoach:
         ]
 
         response = self.client.chat.completions.create(
-            model="openai/gpt-oss-120b",
+            model="openai/gpt-oss-20b",
             messages=messages,
             temperature=0.4,
+            max_tokens=150,
+            reasoning_effort="low",
         )
 
         text = response.choices[0].message.content.strip()
